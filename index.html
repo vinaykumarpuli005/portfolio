@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vinay Kumar Puli — ML Engineer & Data Scientist. Fraud detection, GenAI banking assistant, customer analytics, sales analysis. Python, PyTorch, SQL, Power BI, FastAPI, Docker.">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Vinay Kumar Puli | ML Engineer & Data Scientist Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a2e;
+            --fg-primary: #f0f0f5;
+            --fg-secondary: #a0a0b0;
+            --fg-muted: #6a6a80;
+            --accent-primary: #00d4aa;
+            --accent-secondary: #00a3e0;
+            --accent-tertiary: #7c5cff;
+            --card-bg: #161620;
+            --card-border: #2a2a40;
+            --focus-ring: #00d4aa;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms ease;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-primary: #fafafa;
+                --bg-secondary: #f5f5f7;
+                --bg-tertiary: #eeeef2;
+                --fg-primary: #1a1a2e;
+                --fg-secondary: #4a4a5a;
+                --fg-muted: #8a8a9a;
+                --accent-primary: #00a67d;
+                --accent-secondary: #007acc;
+                --accent-tertiary: #5c3dcc;
+                --card-bg: #ffffff;
+                --card-border: #e0e0e8;
+                --focus-ring: #00a67d;
+                --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+                --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.16);
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: var(--accent-primary); color: var(--bg-primary); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--fg-muted); }
+
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--fg-primary); }
+        .logo span { color: var(--accent-primary); }
+
+        .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+        .nav-links a {
+            color: var(--fg-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.15s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--accent-primary);
+            transition: width 0.25s;
+        }
+        .nav-links a:hover { color: var(--fg-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; border-radius: var(--radius-md);
+            font-weight: 600; font-size: 0.9rem;
+            text-decoration: none; transition: all 0.15s;
+            border: none; cursor: pointer; font-family: inherit;
+        }
+        .btn-primary { background: var(--accent-primary); color: var(--bg-primary); }
+        .btn-primary:hover { background: #00e8bb; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-secondary {
+            background: transparent; color: var(--fg-primary);
+            border: 1px solid var(--card-border);
+        }
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-primary); color: var(--accent-primary);
+        }
+
+        .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+        .mobile-menu-btn svg { width: 24px; height: 24px; stroke: var(--fg-primary); }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            padding: 140px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0, 212, 170, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(124, 92, 255, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 100px; font-size: 0.85rem;
+            font-weight: 500; color: var(--accent-primary);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease forwards; opacity: 0;
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700; line-height: 1.1; letter-spacing: -0.03em;
+            margin-bottom: 16px; animation: fadeInUp 0.6s ease 0.1s forwards; opacity: 0;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-tertiary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--fg-secondary); font-weight: 400; margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease 0.2s forwards; opacity: 0;
+        }
+
+        .hero-actions {
+            display: flex; flex-wrap: wrap; gap: 16px;
+            animation: fadeInUp 0.6s ease 0.3s forwards; opacity: 0;
+        }
+
+        .hero-stats {
+            display: flex; flex-wrap: wrap; gap: 40px;
+            animation: fadeInUp 0.6s ease 0.4s forwards; opacity: 0;
+        }
+
+        .stat-item { display: flex; flex-direction: column; gap: 4px; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: var(--fg-primary); }
+        .stat-label { font-size: 0.85rem; color: var(--fg-muted); }
+
+        /* Sections */
+        section { padding: 100px 24px; }
+
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+        .section-label {
+            display: inline-block; padding: 6px 14px;
+            background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+            color: var(--accent-primary); text-transform: uppercase; letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700; line-height: 1.2; color: var(--fg-primary);
+        }
+        .section-header p { color: var(--fg-secondary); font-size: 1.1rem; margin-top: 12px; }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(0, 212, 170, 0.3);
+        }
+
+        .project-image {
+            aspect-ratio: 16 / 10;
+            background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--card-bg) 100%);
+            position: relative; overflow: hidden;
+        }
+        .project-image::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 30%, rgba(0, 212, 170, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 70%, rgba(124, 92, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .project-content { padding: 28px; }
+
+        .project-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .project-tag {
+            padding: 4px 10px; background: var(--bg-tertiary);
+            border: 1px solid var(--card-border); border-radius: 100px;
+            font-size: 0.75rem; font-weight: 500; color: var(--fg-muted);
+        }
+        .project-tag.primary {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: rgba(0, 212, 170, 0.3); color: var(--accent-primary);
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem; font-weight: 600;
+            color: var(--fg-primary); margin-bottom: 12px;
+        }
+        .project-content p {
+            color: var(--fg-secondary); font-size: 0.95rem;
+            line-height: 1.6; margin-bottom: 20px;
+        }
+
+        .project-links { display: flex; gap: 12px; }
+
+        .project-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 18px; background: transparent;
+            border: 1px solid var(--card-border); border-radius: var(--radius-sm);
+            font-size: 0.85rem; font-weight: 500; color: var(--fg-secondary);
+            text-decoration: none; transition: all 0.15s;
+        }
+        .project-link:hover {
+            border-color: var(--accent-primary); color: var(--accent-primary);
+            background: rgba(0, 212, 170, 0.05);
+        }
+        .project-link.primary {
+            background: var(--accent-primary); border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+        .project-link.primary:hover { background: #00e8bb; }
+        .project-link svg { width: 16px; height: 16px; }
+
+        /* Internships Section */
+        .timeline { position: relative; padding-left: 24px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 6px; top: 0; bottom: 0;
+            width: 2px; background: linear-gradient(180deg, var(--accent-primary), var(--accent-tertiary));
+        }
+
+        .timeline-item { position: relative; padding-bottom: 32px; }
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-marker {
+            position: absolute; left: -22px; top: 4px;
+            width: 14px; height: 14px;
+            border-radius: 50%; background: var(--accent-primary);
+            border: 3px solid var(--bg-secondary); box-shadow: 0 0 0 2px var(--accent-primary);
+        }
+
+        .timeline-content h4 { font-size: 1rem; font-weight: 600; color: var(--fg-primary); margin-bottom: 4px; }
+        .timeline-meta {
+            display: flex; flex-wrap: wrap; gap: 12px;
+            font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 8px;
+        }
+        .timeline-meta span { display: flex; align-items: center; gap: 6px; }
+        .timeline-content p { color: var(--fg-secondary); font-size: 0.95rem; line-height: 1.6; }
+
+        .skill-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; background: var(--bg-tertiary);
+            border: 1px solid var(--card-border); border-radius: var(--radius-sm);
+            font-size: 0.85rem; font-weight: 500; color: var(--fg-secondary);
+            transition: all 0.15s;
+        }
+        .skill-tag:hover {
+            border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-2px);
+        }
+        .skill-tag.primary {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: rgba(0, 212, 170, 0.3); color: var(--accent-primary);
+        }
+        .skill-tag.primary:hover { background: rgba(0, 212, 170, 0.2); }
+
+        /* About Grid */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+        }
+        .about-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 16px; color: var(--fg-primary); }
+        .about-card p { color: var(--fg-secondary); margin-bottom: 16px; line-height: 1.7; }
+
+        /* Certifications Grid */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            transition: all 0.2s;
+        }
+        .cert-card:hover {
+            border-color: rgba(0, 212, 170, 0.3);
+            transform: translateY(-2px);
+        }
+        .cert-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--fg-primary); margin-bottom: 4px; }
+        .cert-card p { font-size: 0.85rem; color: var(--fg-muted); }
+
+        /* Footer */
+        footer {
+            padding: 40px 24px; border-top: 1px solid var(--card-border);
+            background: var(--bg-secondary);
+        }
+
+        .footer-content {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 16px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .footer-copyright { color: var(--fg-muted); font-size: 0.9rem; }
+
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a {
+            color: var(--fg-secondary); text-decoration: none; font-size: 0.9rem;
+            transition: color 0.15s;
+        }
+        .footer-links a:hover { color: var(--accent-primary); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+
+            .nav-links {
+                position: fixed; top: 72px; left: 0; right: 0;
+                background: var(--bg-primary);
+                border-bottom: 1px solid var(--card-border);
+                flex-direction: column; padding: 24px; gap: 16px;
+                transform: translateY(-100%); opacity: 0; visibility: hidden;
+                transition: all 0.3s;
+            }
+            .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; }
+
+            .hero { padding: 120px 24px 60px; min-height: auto; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; justify-content: center; }
+            section { padding: 80px 20px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+
+        /* Animations */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+        }
+
+        /* Intersection Observer animations */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Vinay<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#internships">Internships</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="https://github.com/vinaykumarpuli005/credit-card-fraud-detection-ml-dl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                GitHub
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge"><span>Machine Learning Engineer</span></div>
+                <h1 id="hero-title"><span class="highlight">Vinay Kumar Puli</span><br><span style="color: var(--fg-primary);">ML Engineer & Data Scientist</span></h1>
+                <p class="subtitle">Building production-grade machine learning systems for fraud detection, predictive analytics, and data-driven decision making. Expertise in deep learning, ensemble methods, and MLOps.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="https://www.linkedin.com/in/vinay-kumarpuli005/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">4+</span>
+                        <span class="stat-label">ML Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">3</span>
+                        <span class="stat-label">Internships</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">8+</span>
+                        <span class="stat-label">Certifications</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">About</span>
+                <h2 id="about-title">About Me</h2>
+                <p>Machine Learning Engineer specializing in building intelligent systems that learn from data and solve real-world problems.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Technical Skills</h3>
+                    <p>I work with cutting-edge technologies to build end-to-end ML solutions that deliver measurable business impact.</p>
+                    <div class="skills-grid">
+                        <span class="skill-tag primary">Python</span>
+                        <span class="skill-tag primary">PyTorch</span>
+                        <span class="skill-tag primary">TensorFlow</span>
+                        <span class="skill-tag primary">Scikit-learn</span>
+                        <span class="skill-tag primary">XGBoost</span>
+                        <span class="skill-tag primary">Pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">MLflow</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Streamlit</span>
+                        <span class="skill-tag">RAG</span>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <h3>Education</h3>
+                    <p><strong>Nigama Engineering College</strong><br>Bachelor of Technology — Electrical and Electronics Engineering (2025)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Projects</span>
+                <h2 id="projects-title">Featured Projects</h2>
+                <p>A curated collection of machine learning projects demonstrating end-to-end development capabilities.</p>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1: Credit Card Fraud Detection -->
+                <article class="project-card fade-in">
+                    <div class="project-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                            <path d="M8 13h.01M14 13h.01M8 16h.01M14 16h.01"></path>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-tag primary">Production</span>
+                            <span class="project-tag">Fraud Detection</span>
+                            <span class="project-tag">ML/DL</span>
+                            <span class="project-tag">Credit Cards</span>
+                        </div>
+                        <h3>Credit Card Fraud Detection — ML/DL Pipeline</h3>
+                        <p>End-to-end fraud detection system combining classical ML (XGBoost, LightGBM) with deep learning (TabNet, Autoencoders) for real-time transaction scoring. Uses ensemble methods for improved accuracy with 95%+ model performance. Handles class imbalance with SMOTE, ADASYN, and focal loss.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/vinaykumarpuli005/credit-card-fraud-detection-ml-dl" target="_blank" rel="noopener noreferrer" class="project-link primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                View Project
+                            </a>
+                            <a href="https://www.linkedin.com/in/vinay-kumarpuli005/" target="_blank" rel="noopener noreferrer" class="project-link">Learn More</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: AI-Powered Banking Customer Analytics -->
+                <article class="project-card fade-in">
+                    <div class="project-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M18 16c0 3.866-3.582 7-8 7s-8-3.134-8-7"></path>
+                            <path d="M12 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"></path>
+                            <path d="M12 16v-4"></path>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-tag primary">Production</span>
+                            <span class="project-tag">Banking</span>
+                            <span class="project-tag">Analytics</span>
+                            <span class="project-tag">Streamlit</span>
+                        </div>
+                        <h3>AI-Powered Banking Customer Analytics System</h3>
+                        <p>Comprehensive banking analytics platform using Python, SQL Server, Machine Learning, and Deep Learning. Integrated Streamlit dashboard and Power BI visualizations for customer behavior insights, risk modeling, and churn prediction. End-to-end pipeline from data ingestion to deployment.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/vinaykumarpuli005/AI-Powered-Banking-Customer-Analytics-System" target="_blank" rel="noopener noreferrer" class="project-link primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                View Project
+                            </a>
+                            <a href="#" class="project-link">Case Study</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Ecommerce Sales Analysis -->
+                <article class="project-card fade-in">
+                    <div class="project-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="6" y1="5" x2="6" y2="19"></line>
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="18" y1="5" x2="18" y2="19"></line>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-tag primary">Data Analysis</span>
+                            <span class="project-tag">SQL Server</span>
+                            <span class="project-tag">Power BI</span>
+                            <span class="project-tag">Sales</span>
+                        </div>
+                        <h3>E-commerce Sales Analysis SQL-Power BI</h3>
+                        <p>End-to-end sales analysis project using SQL Server for data cleaning and Power BI for interactive dashboard reporting. Handles large sales datasets with KPI dashboards, trend analysis, and revenue optimization insights. Features automated data refresh and executive-level reporting.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/vinaykumarpuli005/Ecommerce-Sales-Analysis-SQL-PowerBI" target="_blank" rel="noopener noreferrer" class="project-link primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                View Project
+                            </a>
+                            <a href="#" class="project-link">Case Study</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: GenAI Banking Document Assistant -->
+                <article class="project-card fade-in">
+                    <div class="project-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3v18h18"></path>
+                            <path d="M19 9v9"></path>
+                            <path d="M15 14v4"></path>
+                            <path d="M11 11v7"></path>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-tag primary">GenAI</span>
+                            <span class="project-tag">RAG</span>
+                            <span class="project-tag">FastAPI</span>
+                            <span class="project-tag">Streamlit</span>
+                        </div>
+                        <h3>GenAI Banking Document Assistant</h3>
+                        <p>Production-minded GenAI banking document assistant using Retrieval-Augmented Generation (RAG), FastAPI, and Streamlit. Enables intelligent document querying, context-aware responses, and seamless integration with banking systems. Features vector embeddings, semantic search, and conversation memory.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/vinaykumarpuli005/genai-banking-document-assistant" target="_blank" rel="noopener noreferrer" class="project-link primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                View Project
+                            </a>
+                            <a href="#" class="project-link">Demo</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="internships" aria-labelledby="internships-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Internships</span>
+                <h2 id="internships-title">Professional Experience</h2>
+                <p>Hands-on industry experience through internships in machine learning and data science roles.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Machine Learning Intern</h4>
+                        <div class="timeline-meta">
+                            <span>SaiKet Systems</span>
+                            <span>May 2026 - June 2026</span>
+                            <span>Hyderabad, Telangana, India</span>
+                        </div>
+                        <p>Assisted in developing and evaluating Machine Learning models using Python. Performed data preprocessing, cleaning, and feature engineering to improve model performance. Worked with datasets to train, validate, and test classification and regression models. Conducted exploratory data analysis (EDA) using Pandas, NumPy, Matplotlib, and Seaborn. Collaborated with the team to analyze model performance and optimize accuracy. Documented project findings and presented results effectively. Demonstrated strong analytical thinking, communication, and problem-solving skills.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Data Science Intern</h4>
+                        <div class="timeline-meta">
+                            <span>Cognifyz Technologies</span>
+                            <span>April 2026 - May 2026</span>
+                            <span>Hyderabad, Telangana, India</span>
+                        </div>
+                        <p>Completed a Data Science Internship gaining practical exposure to real-world data tasks. Performed data cleaning, preprocessing, and exploratory data analysis (EDA) to extract meaningful insights. Applied fundamental concepts of data science and analytics to understand patterns and support decision-making. Utilized Python and basic libraries (Pandas, NumPy, Matplotlib) for data handling and visualization. Demonstrated strong attention to detail, problem-solving ability, and analytical thinking. Effectively communicated findings and collaborated on assigned tasks. Showed consistent enthusiasm for learning and adapting to new tools and technologies in Data Science.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Data Scientist Intern</h4>
+                        <div class="timeline-meta">
+                            <span>Data Minds Analytics</span>
+                            <span>March 2026</span>
+                        </div>
+                        <p>Worked on data cleaning, preprocessing, and reporting using Python and Excel, handling 100,000+ records. Applied data science and analytics concepts to identify patterns and improve analysis efficiency by 20%. Created dashboards and reports for better decision-making, reducing reporting time by 30%. Used SQL for data extraction and management from large datasets, improving data processing efficiency by 25%, while strengthening analytical thinking and business reporting skills through data-driven projects and reporting tasks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" aria-labelledby="certifications-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Certifications</span>
+                <h2 id="certifications-title">Professional Certifications</h2>
+                <p>Industry-recognized certifications validating expertise in data science, machine learning, and cloud technologies.</p>
+            </div>
+            <div class="cert-grid">
+                <article class="cert-card fade-in">
+                    <h4>AI & Data Science Specialist</h4>
+                    <p>Advanced specialization in artificial intelligence and data science methodologies.</p>
+                </article>
+                <article class="cert-card fade-in">
+                    <h4>Azure Fundamentals</h4>
+                    <p>Microsoft Azure cloud fundamentals and core services certification.</p>
+                </article>
+                <article class="cert-card fade-in">
+                    <h4>Machine Learning Using Python</h4>
+                    <p>Comprehensive machine learning with Python covering algorithms, model evaluation, and deployment.</p>
+                </article>
+                <article class="cert-card fade-in">
+                    <h4>Data Analyst</h4>
+                    <p>Data analysis fundamentals including statistics, visualization, and business intelligence.</p>
+                </article>
+                <article class="cert-card fade-in">
+                    <h4>Introduction to MS Excel</h4>
+                    <p>Advanced Excel for data analysis, pivot tables, and business reporting.</p>
+                </article>
+                <article class="cert-card fade-in">
+                    <h4>Power BI Dashboards</h4>
+                    <p>Creating interactive dashboards and reports with Power BI for business intelligence.</p>
+                </article>
+                <article class="cert-card fade-in">
+                    <h4>Excel Data</h4>
+                    <p>Data manipulation, cleaning, and analysis using Microsoft Excel.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Get In Touch</span>
+                <h2 id="contact-title">Let's Build Something Great</h2>
+                <p>I'm always open to discussing new opportunities, interesting problems, or potential collaborations.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+                <a href="mailto:vinaykumarpuli005@gmail.com" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    Email Me
+                </a>
+                <a href="https://www.linkedin.com/in/vinay-kumarpuli005/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/vinaykumarpuli005" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-copyright">© 2026 Vinay Kumar Puli. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/vinay-kumarpuli005/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/vinaykumarpuli005" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:vinaykumarpuli005@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks?.querySelectorAll('a')?.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const headerHeight = document.querySelector('header')?.offsetHeight || 72;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(10, 10, 15, 0.95)';
+                header.style.borderBottomColor = 'rgba(42, 42, 64, 0.5)';
+            } else {
+                header.style.background = 'rgba(10, 10, 15, 0.85)';
+                header.style.borderBottomColor = 'var(--card-border)';
+            }
+            lastScroll = currentScroll;
+        }, { passive: true });
+
+        // Project card hover effect
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
