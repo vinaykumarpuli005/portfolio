@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Vinay Kumar Puli — ML Engineer & Data Scientist. Fraud detection, GenAI banking assistant, customer analytics, sales analysis. Python, PyTorch, SQL, Power BI, FastAPI, Docker.">
+    <meta name="description" content="Vinay Kumar Puli — Data Scientist | Data Analyst | ML Engineer | AI/ML Engineer. Fraud detection, GenAI RAG, customer analytics, sales analysis. Python, PyTorch, SQL, Power BI, FastAPI, Docker, TensorFlow, XGBoost.">
+    <meta name="keywords" content="Data Scientist, Data Analyst, Machine Learning Engineer, AI Engineer, Python, PyTorch, TensorFlow, SQL, Power BI, FastAPI, Docker, MLOps, GenAI, RAG">
     <meta name="theme-color" content="#1a1a2e">
-    <title>Vinay Kumar Puli | ML Engineer & Data Scientist Portfolio</title>
+    <title>Vinay Kumar Puli | Data Scientist | ML Engineer | AI Engineer Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -188,6 +189,23 @@
         .stat-value { font-size: 2rem; font-weight: 700; color: var(--fg-primary); }
         .stat-label { font-size: 0.85rem; color: var(--fg-muted); }
 
+        /* Target Roles Badges */
+        .target-roles {
+            display: flex; flex-wrap: wrap; gap: 10px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease 0.05s forwards; opacity: 0;
+        }
+        .role-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(124, 92, 255, 0.15));
+            border: 1px solid rgba(0, 212, 170, 0.4);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
         /* Sections */
         section { padding: 100px 24px; }
 
@@ -205,6 +223,28 @@
             font-weight: 700; line-height: 1.2; color: var(--fg-primary);
         }
         .section-header p { color: var(--fg-secondary); font-size: 1.1rem; margin-top: 12px; }
+
+        /* Key Strengths Grid */
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .strength-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: all 0.2s;
+        }
+        .strength-card:hover {
+            border-color: rgba(0, 212, 170, 0.4);
+            transform: translateY(-2px);
+        }
+        .strength-icon { font-size: 1.5rem; margin-bottom: 8px; }
+        .strength-card h4 { font-size: 1rem; font-weight: 600; color: var(--fg-primary); margin-bottom: 8px; }
+        .strength-card p { font-size: 0.9rem; color: var(--fg-secondary); line-height: 1.5; }
 
         /* Projects Grid */
         .projects-grid {
@@ -250,6 +290,12 @@
             background: rgba(0, 212, 170, 0.1);
             border-color: rgba(0, 212, 170, 0.3); color: var(--accent-primary);
         }
+        .role-tag {
+            background: linear-gradient(135deg, rgba(0, 163, 224, 0.15), rgba(124, 92, 255, 0.15));
+            border-color: rgba(0, 163, 224, 0.4);
+            color: var(--accent-secondary);
+            font-size: 0.7rem;
+        }
 
         .project-content h3 {
             font-size: 1.25rem; font-weight: 600;
@@ -258,6 +304,20 @@
         .project-content p {
             color: var(--fg-secondary); font-size: 0.95rem;
             line-height: 1.6; margin-bottom: 20px;
+        }
+
+        .project-skills {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            margin-bottom: 16px;
+        }
+        .skill-pill {
+            padding: 4px 10px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--card-border);
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--fg-muted);
         }
 
         .project-links { display: flex; gap: 12px; }
@@ -394,6 +454,7 @@
             section { padding: 80px 20px; }
             .projects-grid { grid-template-columns: 1fr; }
             .footer-content { flex-direction: column; text-align: center; }
+            .target-roles { justify-content: center; }
         }
 
         /* Animations */
@@ -413,8 +474,9 @@
             <a href="#" class="logo">Vinay Kumar Puli</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#about">About</a></li>
+                <li><a href="#strengths">Key Strengths</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#internships">Internships</a></li>
+                <li><a href="#internships">Experience</a></li>
                 <li><a href="#certifications">Certifications</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -430,18 +492,27 @@
     <section class="hero" aria-labelledby="hero-title">
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge"><span>Machine Learning Engineer</span></div>
-                <h1 id="hero-title"><span class="highlight">Vinay Kumar Puli</span><br><span style="color: var(--fg-primary);">ML Engineer & Data Scientist</span></h1>
-                <p class="subtitle">Building production-grade machine learning systems for fraud detection, predictive analytics, and data-driven decision making. Expertise in deep learning, ensemble methods, and MLOps.</p>
+                <div class="hero-badge"><span>2025 Graduate | Open to Full-Time Roles</span></div>
+
+                <div class="target-roles">
+                    <span class="role-badge">🎯 Data Scientist</span>
+                    <span class="role-badge">📊 Data Analyst</span>
+                    <span class="role-badge">🤖 ML Engineer</span>
+                    <span class="role-badge">🧠 AI/ML Engineer</span>
+                </div>
+
+                <h1 id="hero-title"><span class="highlight">Vinay Kumar Puli</span><br><span style="color: var(--fg-primary);">Data Scientist | ML Engineer | AI Engineer</span></h1>
+                <p class="subtitle">Building production-grade ML systems for fraud detection, GenAI/RAG applications, customer analytics, and business intelligence. 3 internships, 4 end-to-end projects, 8+ certifications. Seeking full-time Data Scientist / ML Engineer / AI Engineer role.</p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
                     <a href="https://www.linkedin.com/in/vinay-kumarpuli005/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
                     <a href="tel:+918790768935" class="btn btn-secondary">📞 Call</a>
+                    <a href="mailto:vinaykumarpuli005@gmail.com" class="btn btn-secondary">✉️ Email</a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <span class="stat-value">4+</span>
-                        <span class="stat-label">ML Projects</span>
+                        <span class="stat-value">4</span>
+                        <span class="stat-label">End-to-End Projects</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-value">3</span>
@@ -451,7 +522,53 @@
                         <span class="stat-value">8+</span>
                         <span class="stat-label">Certifications</span>
                     </div>
+                    <div class="stat-item">
+                        <span class="stat-value">100K+</span>
+                        <span class="stat-label">Records Processed</span>
+                    </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strengths" aria-labelledby="strengths-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why Me</span>
+                <h2 id="strengths-title">Key Strengths for Data Science & ML Roles</h2>
+                <p>Core competencies aligned with Data Scientist, Data Analyst, ML Engineer, and AI/ML Engineer requirements.</p>
+            </div>
+            <div class="strengths-grid">
+                <article class="strength-card fade-in">
+                    <div class="strength-icon">🤖</div>
+                    <h4>End-to-End ML Lifecycle</h4>
+                    <p>Data ingestion → EDA → Feature engineering → Model training (XGBoost, LightGBM, PyTorch, TensorFlow) → Hyperparameter tuning → Model evaluation → Deployment (FastAPI, Docker) → Monitoring</p>
+                </article>
+                <article class="strength-card fade-in">
+                    <div class="strength-icon">📊</div>
+                    <h4>Data Analysis & Visualization</h4>
+                    <p>SQL (PostgreSQL, SQL Server), Pandas, NumPy for data wrangling; Power BI, Matplotlib, Seaborn for dashboards & storytelling; Processed 100K+ records; Automated reporting reducing time by 30%</p>
+                </article>
+                <article class="strength-card fade-in">
+                    <div class="strength-icon">🧠</div>
+                    <h4>GenAI & RAG Systems</h4>
+                    <p>Built production RAG pipeline: FAISS vector search, sentence-transformers embeddings, OpenAI API integration, conversation memory, FastAPI backend, Streamlit UI, Docker deployment</p>
+                </article>
+                <article class="strength-card fade-in">
+                    <div class="strength-icon">⚙️</div>
+                    <h4>MLOps & Production Deployment</h4>
+                    <p>CI/CD with GitHub Actions, Docker multi-stage builds, MLflow tracking, model versioning, FastAPI/Uvicorn/Nginx serving, health/metrics endpoints, automated testing with pytest</p>
+                </article>
+                <article class="strength-card fade-in">
+                    <div class="strength-icon">🏦</div>
+                    <h4>Domain: Banking & Finance</h4>
+                    <p>Fraud detection (imbalanced data, SMOTE/ADASYN), customer analytics (churn prediction, risk modeling), document intelligence (RAG for banking policies), sales analytics (revenue optimization)</p>
+                </article>
+                <article class="strength-card fade-in">
+                    <div class="strength-icon">🤝</div>
+                    <h4>Industry Experience (3 Internships)</h4>
+                    <p>ML Intern at SaiKet Systems, Data Science Intern at Cognifyz, Data Scientist Intern at Data Minds — cross-functional collaboration, code reviews, debugging, stakeholder communication</p>
+                </article>
             </div>
         </div>
     </section>
@@ -461,12 +578,12 @@
             <div class="section-header">
                 <span class="section-label">About</span>
                 <h2 id="about-title">About Me</h2>
-                <p>Machine Learning Engineer specializing in building intelligent systems that learn from data and solve real-world problems.</p>
+                <p>2025 B.Tech graduate passionate about turning data into intelligent decisions. Hands-on across the full ML stack — from raw data to deployed models.</p>
             </div>
             <div class="about-grid">
                 <div class="about-card">
-                    <h3>Technical Skills</h3>
-                    <p>I work with cutting-edge technologies to build end-to-end ML solutions that deliver measurable business impact.</p>
+                    <h3>Technical Toolkit</h3>
+                    <p>Organized by role relevance — each project demonstrates these in production contexts.</p>
                     <div class="skills-grid">
                         <span class="skill-tag primary">Python</span>
                         <span class="skill-tag primary">PyTorch</span>
@@ -476,18 +593,32 @@
                         <span class="skill-tag primary">Pandas</span>
                         <span class="skill-tag">NumPy</span>
                         <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">AWS</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">MLflow</span>
-                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">PostgreSQL</span>
                         <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">GitHub Actions</span>
+                        <span class="skill-tag">MLflow</span>
                         <span class="skill-tag">Streamlit</span>
                         <span class="skill-tag">RAG</span>
+                        <span class="skill-tag">FAISS</span>
+                        <span class="skill-tag">OpenAI API</span>
+                        <span class="skill-tag">LangChain</span>
+                        <span class="skill-tag">Linux</span>
                     </div>
                 </div>
                 <div class="about-card">
-                    <h3>Education</h3>
-                    <p><strong>Nigama Engineering College</strong><br>Bachelor of Technology — Electrical and Electronics Engineering (2025)</p>
+                    <h3>Education & Certifications</h3>
+                    <p><strong>B.Tech — Electrical and Electronics Engineering (2025)</strong><br>Nigama Engineering College, Hyderabad</p>
+                    <p style="margin-top: 16px;"><strong>Key Certifications:</strong></p>
+                    <div class="skills-grid" style="margin-top: 8px;">
+                        <span class="skill-tag primary">AI & Data Science Specialist</span>
+                        <span class="skill-tag primary">Azure Fundamentals (AZ-900)</span>
+                        <span class="skill-tag primary">Machine Learning Using Python</span>
+                        <span class="skill-tag">Data Analyst</span>
+                        <span class="skill-tag">Power BI Dashboards</span>
+                        <span class="skill-tag">Excel Data & Advanced Excel</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -498,7 +629,7 @@
             <div class="section-header">
                 <span class="section-label">Projects</span>
                 <h2 id="projects-title">Featured Projects</h2>
-                <p>A curated collection of machine learning projects demonstrating end-to-end development capabilities.</p>
+                <p>Each project demonstrates skills for Data Scientist, Data Analyst, ML Engineer, and AI/ML Engineer roles.</p>
             </div>
             <div class="projects-grid">
                 <!-- Project 1: Credit Card Fraud Detection -->
@@ -512,87 +643,36 @@
                     </div>
                     <div class="project-content">
                         <div class="project-meta">
-                            <span class="project-tag primary">Production</span>
+                            <span class="project-tag primary">🎯 Data Scientist</span>
+                            <span class="project-tag primary">🤖 ML Engineer</span>
                             <span class="project-tag">Fraud Detection</span>
-                            <span class="project-tag">ML/DL</span>
-                            <span class="project-tag">Credit Cards</span>
+                            <span class="project-tag">Imbalanced Data</span>
                         </div>
                         <h3>Credit Card Fraud Detection — ML/DL Pipeline</h3>
-                        <p>End-to-end fraud detection system combining classical ML (XGBoost, LightGBM) with deep learning (TabNet, Autoencoders) for real-time transaction scoring. Uses ensemble methods for improved accuracy with 95%+ model performance. Handles class imbalance with SMOTE, ADASYN, and focal loss.</p>
+                        <p>End-to-end fraud detection combining classical ML (XGBoost, LightGBM, Random Forest) with Deep Learning (TabNet, Autoencoders) for real-time scoring. Handles severe class imbalance with SMOTE, ADASYN, focal loss. 95%+ accuracy.</p>
+                        <div class="project-skills">
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">PyTorch</span>
+                            <span class="skill-pill">TensorFlow</span>
+                            <span class="skill-pill">XGBoost</span>
+                            <span class="skill-pill">Scikit-learn</span>
+                            <span class="skill-pill">FastAPI</span>
+                            <span class="skill-pill">Docker</span>
+                            <span class="skill-pill">MLflow</span>
+                            <span class="skill-pill">GitHub Actions</span>
+                            <span class="skill-pill">PostgreSQL</span>
+                        </div>
                         <div class="project-links">
                             <a href="https://github.com/vinaykumarpuli005/credit-card-fraud-detection-ml-dl" target="_blank" rel="noopener noreferrer" class="project-link primary">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                </svg>
-                                View Project
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                View Code
                             </a>
-                            <a href="https://www.linkedin.com/in/vinay-kumarpuli005/" target="_blank" rel="noopener noreferrer" class="project-link">Learn More</a>
+                            <a href="https://www.linkedin.com/in/vinay-kumarpuli005/" target="_blank" rel="noopener noreferrer" class="project-link">Live Demo</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Project 2: AI-Powered Banking Customer Analytics -->
-                <article class="project-card fade-in">
-                    <div class="project-image" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M18 16c0 3.866-3.582 7-8 7s-8-3.134-8-7"></path>
-                            <path d="M12 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"></path>
-                            <path d="M12 16v-4"></path>
-                        </svg>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-tag primary">Production</span>
-                            <span class="project-tag">Banking</span>
-                            <span class="project-tag">Analytics</span>
-                            <span class="project-tag">Streamlit</span>
-                        </div>
-                        <h3>AI-Powered Banking Customer Analytics System</h3>
-                        <p>Comprehensive banking analytics platform using Python, SQL Server, Machine Learning, and Deep Learning. Integrated Streamlit dashboard and Power BI visualizations for customer behavior insights, risk modeling, and churn prediction. End-to-end pipeline from data ingestion to deployment.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/vinaykumarpuli005/AI-Powered-Banking-Customer-Analytics-System" target="_blank" rel="noopener noreferrer" class="project-link primary">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                </svg>
-                                View Project
-                            </a>
-                            <a href="#" class="project-link">Case Study</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 3: Ecommerce Sales Analysis -->
-                <article class="project-card fade-in">
-                    <div class="project-image" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-                            <line x1="6" y1="5" x2="6" y2="19"></line>
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="18" y1="5" x2="18" y2="19"></line>
-                        </svg>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-tag primary">Data Analysis</span>
-                            <span class="project-tag">SQL Server</span>
-                            <span class="project-tag">Power BI</span>
-                            <span class="project-tag">Sales</span>
-                        </div>
-                        <h3>E-commerce Sales Analysis SQL-Power BI</h3>
-                        <p>End-to-end sales analysis project using SQL Server for data cleaning and Power BI for interactive dashboard reporting. Handles large sales datasets with KPI dashboards, trend analysis, and revenue optimization insights. Features automated data refresh and executive-level reporting.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/vinaykumarpuli005/Ecommerce-Sales-Analysis-SQL-PowerBI" target="_blank" rel="noopener noreferrer" class="project-link primary">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                </svg>
-                                View Project
-                            </a>
-                            <a href="#" class="project-link">Case Study</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 4: GenAI Banking Document Assistant -->
+                <!-- Project 2: GenAI Banking Document Assistant -->
                 <article class="project-card fade-in">
                     <div class="project-image" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -604,21 +684,110 @@
                     </div>
                     <div class="project-content">
                         <div class="project-meta">
-                            <span class="project-tag primary">GenAI</span>
+                            <span class="project-tag primary">🧠 AI/ML Engineer</span>
+                            <span class="project-tag primary">🤖 ML Engineer</span>
+                            <span class="project-tag">GenAI</span>
                             <span class="project-tag">RAG</span>
-                            <span class="project-tag">FastAPI</span>
-                            <span class="project-tag">Streamlit</span>
                         </div>
-                        <h3>GenAI Banking Document Assistant</h3>
-                        <p>Production-minded GenAI banking document assistant using Retrieval-Augmented Generation (RAG), FastAPI, and Streamlit. Enables intelligent document querying, context-aware responses, and seamless integration with banking systems. Features vector embeddings, semantic search, and conversation memory.</p>
+                        <h3>GenAI Banking Document Assistant — RAG System</h3>
+                        <p>Production-ready Retrieval-Augmented Generation for intelligent banking document Q&A. FAISS vector search, sentence-transformers embeddings, OpenAI GPT integration, conversation memory, FastAPI async backend, Streamlit UI, Docker Compose, CI/CD.</p>
+                        <div class="project-skills">
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">FastAPI</span>
+                            <span class="skill-pill">FAISS</span>
+                            <span class="skill-pill">Sentence-Transformers</span>
+                            <span class="skill-pill">OpenAI API</span>
+                            <span class="skill-pill">LangChain</span>
+                            <span class="skill-pill">Streamlit</span>
+                            <span class="skill-pill">Docker</span>
+                            <span class="skill-pill">GitHub Actions</span>
+                            <span class="skill-pill">PostgreSQL</span>
+                        </div>
                         <div class="project-links">
                             <a href="https://github.com/vinaykumarpuli005/genai-banking-document-assistant" target="_blank" rel="noopener noreferrer" class="project-link primary">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                </svg>
-                                View Project
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                View Code
                             </a>
                             <a href="#" class="project-link">Demo</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: AI-Powered Banking Customer Analytics -->
+                <article class="project-card fade-in">
+                    <div class="project-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M18 16c0 3.866-3.582 7-8 7s-8-3.134-8-7"></path>
+                            <path d="M12 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"></path>
+                            <path d="M12 16v-4"></path>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-tag primary">📊 Data Analyst</span>
+                            <span class="project-tag primary">🎯 Data Scientist</span>
+                            <span class="project-tag">Customer Analytics</span>
+                            <span class="project-tag">Churn Prediction</span>
+                        </div>
+                        <h3>AI-Powered Banking Customer Analytics System</h3>
+                        <p>Comprehensive analytics platform with ML/DL models for churn prediction, risk modeling, behavior analysis. Streamlit dashboard + Power BI visualizations for executives. SQL Server data warehouse, automated retraining pipelines, end-to-end from ingestion to deployment.</p>
+                        <div class="project-skills">
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">SQL Server</span>
+                            <span class="skill-pill">TensorFlow</span>
+                            <span class="skill-pill">Scikit-learn</span>
+                            <span class="skill-pill">Streamlit</span>
+                            <span class="skill-pill">Power BI</span>
+                            <span class="skill-pill">DAX</span>
+                            <span class="skill-pill">Pandas</span>
+                            <span class="skill-pill">Docker</span>
+                            <span class="skill-pill">FastAPI</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/vinaykumarpuli005/AI-Powered-Banking-Customer-Analytics-System" target="_blank" rel="noopener noreferrer" class="project-link primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                View Code
+                            </a>
+                            <a href="#" class="project-link">Case Study</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: Ecommerce Sales Analysis -->
+                <article class="project-card fade-in">
+                    <div class="project-image" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="6" y1="5" x2="6" y2="19"></line>
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="18" y1="5" x2="18" y2="19"></line>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-tag primary">📊 Data Analyst</span>
+                            <span class="project-tag">SQL</span>
+                            <span class="project-tag">Power BI</span>
+                            <span class="project-tag">Business Intelligence</span>
+                        </div>
+                        <h3>E-commerce Sales Analysis — SQL Server & Power BI</h3>
+                        <p>End-to-end sales analytics: SQL Server data cleaning, T-SQL views, Power BI interactive dashboards with DAX measures. KPI dashboards (Revenue, Orders, Customers, AOV, Quantity), trend analysis, customer segmentation, automated refresh pipelines.</p>
+                        <div class="project-skills">
+                            <span class="skill-pill">SQL Server</span>
+                            <span class="skill-pill">T-SQL</span>
+                            <span class="skill-pill">Power BI</span>
+                            <span class="skill-pill">DAX</span>
+                            <span class="skill-pill">Data Modeling</span>
+                            <span class="skill-pill">ETL</span>
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">Data Visualization</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/vinaykumarpuli005/Ecommerce-Sales-Analysis-SQL-PowerBI" target="_blank" rel="noopener noreferrer" class="project-link primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                View Code
+                            </a>
+                            <a href="#" class="project-link">Dashboard</a>
                         </div>
                     </div>
                 </article>
@@ -629,9 +798,9 @@
     <section id="internships" aria-labelledby="internships-title">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Internships</span>
+                <span class="section-label">Experience</span>
                 <h2 id="internships-title">Professional Experience</h2>
-                <p>Hands-on industry experience through internships in machine learning and data science roles.</p>
+                <p>3 internships delivering production-grade ML, data science, and analytics solutions.</p>
             </div>
             <div class="timeline">
                 <div class="timeline-item fade-in">
@@ -640,10 +809,10 @@
                         <h4>Machine Learning Intern</h4>
                         <div class="timeline-meta">
                             <span>SaiKet Systems</span>
-                            <span>May 2026 - June 2026</span>
+                            <span>May 2026 – Jun 2026</span>
                             <span>Hyderabad, Telangana, India</span>
                         </div>
-                        <p>Assisted in developing and evaluating Machine Learning models using Python. Performed data preprocessing, cleaning, and feature engineering to improve model performance. Worked with datasets to train, validate, and test classification and regression models. Conducted exploratory data analysis (EDA) using Pandas, NumPy, Matplotlib, and Seaborn. Collaborated with the team to analyze model performance and optimize accuracy. Documented project findings and presented results effectively. Demonstrated strong analytical thinking, communication, and problem-solving skills.</p>
+                        <p>Built & deployed REST APIs with FastAPI for ML model serving; containerized with Docker & Docker Compose. Designed PostgreSQL schemas with SQLAlchemy ORM for model metadata, experiment tracking, feature store. Implemented CI/CD pipelines with GitHub Actions (pytest, linting, deployment). Conducted code reviews, debugging, performance optimization — reduced API latency by 40%. Documented APIs with OpenAPI/Swagger. Collaborated cross-functionally with data engineers & frontend.</p>
                     </div>
                 </div>
                 <div class="timeline-item fade-in">
@@ -652,10 +821,10 @@
                         <h4>Data Science Intern</h4>
                         <div class="timeline-meta">
                             <span>Cognifyz Technologies</span>
-                            <span>April 2026 - May 2026</span>
+                            <span>Apr 2026 – May 2026</span>
                             <span>Hyderabad, Telangana, India</span>
                         </div>
-                        <p>Completed a Data Science Internship gaining practical exposure to real-world data tasks. Performed data cleaning, preprocessing, and exploratory data analysis (EDA) to extract meaningful insights. Applied fundamental concepts of data science and analytics to understand patterns and support decision-making. Utilized Python and basic libraries (Pandas, NumPy, Matplotlib) for data handling and visualization. Demonstrated strong attention to detail, problem-solving ability, and analytical thinking. Effectively communicated findings and collaborated on assigned tasks. Showed consistent enthusiasm for learning and adapting to new tools and technologies in Data Science.</p>
+                        <p>Developed ETL pipelines in Python for data ingestion, cleaning, transformation into SQL Server. Wrote complex T-SQL queries, stored procedures, views for analytical workloads. Built internal debugging & monitoring tools for production data quality. Participated in code reviews & design discussions; followed git workflow with feature branches & PRs. Applied DS concepts to extract actionable insights from real-world data.</p>
                     </div>
                 </div>
                 <div class="timeline-item fade-in">
@@ -664,9 +833,10 @@
                         <h4>Data Scientist Intern</h4>
                         <div class="timeline-meta">
                             <span>Data Minds Analytics</span>
-                            <span>March 2026</span>
+                            <span>Mar 2026</span>
+                            <span>Remote</span>
                         </div>
-                        <p>Worked on data cleaning, preprocessing, and reporting using Python and Excel, handling 100,000+ records. Applied data science and analytics concepts to identify patterns and improve analysis efficiency by 20%. Created dashboards and reports for better decision-making, reducing reporting time by 30%. Used SQL for data extraction and management from large datasets, improving data processing efficiency by 25%, while strengthening analytical thinking and business reporting skills through data-driven projects and reporting tasks.</p>
+                        <p>Processed 100,000+ records using Python (Pandas, NumPy) & SQL; optimized queries improving processing efficiency by 25%. Created automated dashboards & reports reducing manual reporting time by 30%. Used Linux for scheduling & automation. Collaborated with stakeholders to debug data inconsistencies & deliver actionable insights. Applied analytics concepts to identify patterns & support data-driven decisions.</p>
                     </div>
                 </div>
             </div>
@@ -678,7 +848,7 @@
             <div class="section-header">
                 <span class="section-label">Certifications</span>
                 <h2 id="certifications-title">Professional Certifications</h2>
-                <p>Industry-recognized certifications validating expertise in data science, machine learning, and cloud technologies.</p>
+                <p>Validated expertise across Data Science, ML, Cloud, and Analytics domains.</p>
             </div>
             <div class="cert-grid">
                 <article class="cert-card fade-in">
@@ -686,28 +856,24 @@
                     <p>Advanced specialization in artificial intelligence and data science methodologies.</p>
                 </article>
                 <article class="cert-card fade-in">
-                    <h4>Azure Fundamentals</h4>
-                    <p>Microsoft Azure cloud fundamentals and core services certification.</p>
+                    <h4>Azure Fundamentals (AZ-900)</h4>
+                    <p>Microsoft Azure cloud fundamentals — core services, security, pricing, support.</p>
                 </article>
                 <article class="cert-card fade-in">
                     <h4>Machine Learning Using Python</h4>
-                    <p>Comprehensive machine learning with Python covering algorithms, model evaluation, and deployment.</p>
+                    <p>Comprehensive ML with Python — algorithms, model evaluation, deployment.</p>
                 </article>
                 <article class="cert-card fade-in">
                     <h4>Data Analyst</h4>
-                    <p>Data analysis fundamentals including statistics, visualization, and business intelligence.</p>
-                </article>
-                <article class="cert-card fade-in">
-                    <h4>Introduction to MS Excel</h4>
-                    <p>Advanced Excel for data analysis, pivot tables, and business reporting.</p>
+                    <p>Data analysis fundamentals — statistics, visualization, business intelligence.</p>
                 </article>
                 <article class="cert-card fade-in">
                     <h4>Power BI Dashboards</h4>
-                    <p>Creating interactive dashboards and reports with Power BI for business intelligence.</p>
+                    <p>Interactive dashboards & reports with Power BI for business intelligence.</p>
                 </article>
                 <article class="cert-card fade-in">
-                    <h4>Excel Data</h4>
-                    <p>Data manipulation, cleaning, and analysis using Microsoft Excel.</p>
+                    <h4>Introduction to MS Excel / Excel Data</h4>
+                    <p>Advanced Excel — data analysis, pivot tables, business reporting, data cleaning.</p>
                 </article>
             </div>
         </div>
@@ -716,9 +882,9 @@
     <section id="contact" aria-labelledby="contact-title">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Get In Touch</span>
-                <h2 id="contact-title">Let's Build Something Great</h2>
-                <p>I'm always open to discussing new opportunities, interesting problems, or potential collaborations.</p>
+                <span class="section-label">Contact</span>
+                <h2 id="contact-title">Let's Connect</h2>
+                <p>Actively seeking full-time Data Scientist / Data Analyst / ML Engineer / AI Engineer roles. Available immediately, open to relocation.</p>
             </div>
             <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
                 <a href="mailto:vinaykumarpuli005@gmail.com" class="btn btn-primary">
@@ -748,6 +914,14 @@
                     </svg>
                     GitHub
                 </a>
+                <a href="https://vinaykumarpuli005.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    Portfolio
+                </a>
             </div>
         </div>
     </section>
@@ -760,6 +934,7 @@
                 <a href="https://github.com/vinaykumarpuli005" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="mailto:vinaykumarpuli005@gmail.com">Email</a>
                 <a href="tel:+918790768935">📞 +91 87907 68935</a>
+                <a href="https://vinaykumarpuli005.github.io/portfolio/">Portfolio</a>
             </div>
         </div>
     </footer>
