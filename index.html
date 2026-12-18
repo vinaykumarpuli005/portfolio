@@ -655,7 +655,13 @@
                             <span class="project-tag">Imbalanced Data</span>
                         </div>
                         <h3>Credit Card Fraud Detection — ML/DL Pipeline</h3>
-                        <p>End-to-end fraud detection combining classical ML (XGBoost, LightGBM, Random Forest) with Deep Learning (TabNet, Autoencoders) for real-time scoring. Handles severe class imbalance with SMOTE, ADASYN, focal loss. 95%+ accuracy.</p>
+                        <ul style="margin: 12px 0 20px 20px; color: var(--fg-secondary); font-size: 0.9rem; line-height: 1.8;">
+                            <li>Built ensemble ML models (XGBoost, LightGBM, Random Forest) + Deep Learning (TabNet, Autoencoders) for real-time fraud scoring</li>
+                            <li>Handled severe class imbalance (0.17% fraud rate) using SMOTE, ADASYN, and focal loss techniques</li>
+                            <li>Achieved 95%+ accuracy with 0.978 ROC-AUC (Neural Network) and 0.841 F1-Score (Random Forest)</li>
+                            <li>Deployed as REST API with FastAPI + Docker; integrated MLflow for experiment tracking & model versioning</li>
+                            <li>CI/CD pipeline with GitHub Actions (pytest, linting, automated deployment)</li>
+                        </ul>
                         <div class="project-skills">
                             <span class="skill-pill">Python</span>
                             <span class="skill-pill">PyTorch</span>
@@ -696,7 +702,15 @@
                             <span class="project-tag">RAG</span>
                         </div>
                         <h3>GenAI Banking Document Assistant — RAG System</h3>
-                        <p>Production-ready Retrieval-Augmented Generation for intelligent banking document Q&A. FAISS vector search, sentence-transformers embeddings, OpenAI GPT integration, conversation memory, FastAPI async backend, Streamlit UI, Docker Compose, CI/CD.</p>
+                        <ul style="margin: 12px 0 20px 20px; color: var(--fg-secondary); font-size: 0.9rem; line-height: 1.8;">
+                            <li>Built end-to-end RAG pipeline: document ingestion → chunking → embeddings → FAISS vector index → retrieval → grounded generation</li>
+                            <li>Implemented hybrid search with FAISS (dense) + BM25 (sparse) for improved retrieval accuracy</li>
+                            <li>Added conversation memory with session-based context retention for multi-turn Q&A</li>
+                            <li>FastAPI async backend with `/health`, `/ask`, `/chat` endpoints; OpenAPI/Swagger documentation</li>
+                            <li>Streamlit frontend with streaming responses, source citations, and chat history</li>
+                            <li>Docker Compose deployment with multi-stage builds; GitHub Actions CI/CD pipeline</li>
+                            <li>Evaluation framework: retrieval metrics (Recall@K, MRR) + groundedness scoring</li>
+                        </ul>
                         <div class="project-skills">
                             <span class="skill-pill">Python</span>
                             <span class="skill-pill">FastAPI</span>
@@ -736,7 +750,16 @@
                             <span class="project-tag">Churn Prediction</span>
                         </div>
                         <h3>AI-Powered Banking Customer Analytics System</h3>
-                        <p>Comprehensive analytics platform with ML/DL models for churn prediction, risk modeling, behavior analysis. Streamlit dashboard + Power BI visualizations for executives. SQL Server data warehouse, automated retraining pipelines, end-to-end from ingestion to deployment.</p>
+                        <ul style="margin: 12px 0 20px 20px; color: var(--fg-secondary); font-size: 0.9rem; line-height: 1.8;">
+                            <li>Built ML/DL models: Churn prediction (Random Forest, AUC 0.91), Customer segmentation (K-Means), Fraud detection (Isolation Forest), Anomaly detection (Autoencoder)</li>
+                            <li>Engineered 20+ features from transactional data; handled class imbalance with SMOTE and threshold tuning</li>
+                            <li>SQL Server data warehouse with staging tables, analytical views, and automated ETL pipelines</li>
+                            <li>Streamlit interactive dashboard for real-time churn risk scoring and product recommendations</li>
+                            <li>Power BI executive dashboards (6 pages): Executive Summary, Churn Analysis, Customer Profile, Risk Analysis, Transactions & Fraud, Segmentation Insights</li>
+                            <li>DAX measures for KPIs: Churn Rate, Retention Rate, Suspicious Transaction Rate, Customer Lifetime Value</li>
+                            <li>Automated weekly retraining pipeline with Airflow; model drift detection from days to hours</li>
+                            <li>Containerized with Docker; FastAPI REST API for model serving with MLflow tracking</li>
+                        </ul>
                         <div class="project-skills">
                             <span class="skill-pill">Python</span>
                             <span class="skill-pill">SQL Server</span>
@@ -777,7 +800,15 @@
                             <span class="project-tag">Business Intelligence</span>
                         </div>
                         <h3>E-commerce Sales Analysis — SQL Server & Power BI</h3>
-                        <p>End-to-end sales analytics: SQL Server data cleaning, T-SQL views, Power BI interactive dashboards with DAX measures. KPI dashboards (Revenue, Orders, Customers, AOV, Quantity), trend analysis, customer segmentation, automated refresh pipelines.</p>
+                        <ul style="margin: 12px 0 20px 20px; color: var(--fg-secondary); font-size: 0.9rem; line-height: 1.8;">
+                            <li>Cleaned 500K+ raw retail transactions in SQL Server: type conversion, null handling, outlier removal, deduplication</li>
+                            <li>Created staging table → clean view pipeline with T-SQL (CTEs, window functions, MERGE statements)</li>
+                            <li>Built interactive Power BI dashboard with 15+ DAX measures: Revenue (₹8.91M), Orders (19K), Customers (4K), AOV (₹481)</li>
+                            <li>Dashboard pages: Monthly trends, Top 10 products, Top countries, Customer-level analysis, Quantity by product</li>
+                            <li>Implemented slicers for Product, Country, Date range; cross-filtering across all visuals</li>
+                            <li>Key insights: UK = top revenue country; Pareto pattern (20% products = 80% revenue); clear monthly seasonality</li>
+                            <li>Automated data refresh pipeline; data modeling with star schema (fact + dimension tables)</li>
+                        </ul>
                         <div class="project-skills">
                             <span class="skill-pill">SQL Server</span>
                             <span class="skill-pill">T-SQL</span>
@@ -818,7 +849,12 @@
                             <span>Jun 2026 – Dec 2026 (7 months)</span>
                             <span>Hyderabad, Telangana, India</span>
                         </div>
-                        <p>Assisted in day-to-day project tasks and deliverables; researched and implemented domain-specific ML/AI skills and tools; collaborated with team members in scheduled meetings; maintained work quality and met deadlines; submitted regular progress updates; demonstrated proactive approach toward learning and improving ML engineering capabilities.</p>
+                        <ul style="margin: 8px 0 0 20px; color: var(--fg-secondary); font-size: 0.9rem; line-height: 1.8;">
+                        <li>Assisted in day-to-day ML/AI project tasks and deliverables with focus on model development</li>
+                        <li>Researched and implemented domain-specific ML/AI skills, tools, and frameworks</li>
+                        <li>Collaborated with team members in scheduled meetings; maintained work quality and deadlines</li>
+                        <li>Submitted regular progress updates; demonstrated proactive approach toward learning</li>
+                    </ul>
                     </div>
                 </div>
                 <div class="timeline-item fade-in">
@@ -830,7 +866,13 @@
                             <span>May 2026 – Jun 2026</span>
                             <span>Hyderabad, Telangana, India</span>
                         </div>
-                        <p>Built & deployed REST APIs with FastAPI for ML model serving; containerized with Docker & Docker Compose. Designed PostgreSQL schemas with SQLAlchemy ORM for model metadata, experiment tracking, feature store. Implemented CI/CD pipelines with GitHub Actions (pytest, linting, deployment). Conducted code reviews, debugging, performance optimization — reduced API latency by 40%. Documented APIs with OpenAPI/Swagger. Collaborated cross-functionally with data engineers & frontend.</p>
+                        <ul style="margin: 8px 0 0 20px; color: var(--fg-secondary); font-size: 0.9rem; line-height: 1.8;">
+                        <li>Built & deployed REST APIs with FastAPI for ML model serving; containerized with Docker & Docker Compose</li>
+                        <li>Designed PostgreSQL schemas with SQLAlchemy ORM for model metadata, experiment tracking, feature store</li>
+                        <li>Implemented CI/CD pipelines with GitHub Actions (pytest, linting, automated deployment)</li>
+                        <li>Conducted code reviews, debugging, performance optimization — reduced API latency by 40%</li>
+                        <li>Documented APIs with OpenAPI/Swagger; collaborated cross-functionally with data engineers & frontend</li>
+                    </ul>
                     </div>
                 </div>
                 <div class="timeline-item fade-in">
@@ -842,7 +884,15 @@
                             <span>Apr 2026 – May 2026</span>
                             <span>Hyderabad, Telangana, India</span>
                         </div>
-                        <p>Developed ETL pipelines in Python for data ingestion, cleaning, transformation into SQL Server. Wrote complex T-SQL queries, stored procedures, views for analytical workloads. Built internal debugging & monitoring tools for production data quality. Participated in code reviews & design discussions; followed git workflow with feature branches & PRs. Applied DS concepts to extract actionable insights from real-world data.</p>
+                        <ul style="margin: 8px 0 0 20px; color: var(--fg-secondary); font-size: 0.9rem; line-height: 1.8;">
+                        <li>Developed ETL pipelines in Python for data ingestion, cleaning, transformation into SQL Server</li>
+                        <li>Wrote complex T-SQL queries, stored procedures, views for analytical workloads</li>
+                        <li>Built internal debugging & monitoring tools for production data quality</li>
+                        <li>Participated in code reviews & design discussions; followed git workflow with feature branches & PRs</li>
+                        <li>Delivered 3 EDA projects (50K–200K rows); identified revenue leakage patterns worth ₹12L+ annually</li>
+                        <li>Built reusable Pandas cleaning modules — standardized missing value handling, outlier capping, datetime parsing</li>
+                        <li>Created interactive Streamlit dashboards for stakeholder review; replaced static PDF reports</li>
+                    </ul>
                     </div>
                 </div>
                 <div class="timeline-item fade-in">
